@@ -7,6 +7,10 @@ on:
         description: '검색할 뮤지컬 제목을 입력하세요'
         required: true
         default: '어쩌면 해피엔딩'
+      extra_keyword:
+        description: '동명이작 구분용 키워드 (선택: 연도, 제작사, 배우, 극장 등)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
