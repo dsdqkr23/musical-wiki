@@ -5,7 +5,10 @@ import requests
 
 # GitHub Actions에서 입력받은 작품명 (기본값: 어쩌면 해피엔딩)
 QUERY = os.environ.get("MUSICAL_TITLE", "어쩌면 해피엔딩").strip()
-HEADERS = {"User-Agent": "Mozilla/5.0"}
+EXTRA = os.environ.get("EXTRA_KEYWORD", "").strip()
+
+# 검색용 통합 키워드 (예: "랭보 2024" 또는 "랭보 예스24스테이지")
+SEARCH_TERM = f"{QUERY} {EXTRA}".strip()
 
 
 def fetch_wiki_summary(title: str):
