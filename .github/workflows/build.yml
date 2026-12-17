@@ -1,0 +1,33 @@
+name: Build Musical Wiki
+
+on:
+  workflow_dispatch:
+    inputs:
+      musical_title:
+        description: '검색할 뮤지컬 제목을 입력하세요'
+        required: true
+        default: '어쩌면 해피엔딩'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: 뮤지컬 자료 수집 및 index.html 생성
+        env:
+          MUSICAL_TITLE: ${{ github.event.inputs.musical_title }}
+        run: python build_page.py
+      - name: 생성된 페이지 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --staged --quiet || git commit -m "Update musical wiki page"
+          git push
